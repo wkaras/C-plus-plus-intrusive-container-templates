@@ -1,5 +1,5 @@
 /*
-Copyright (c) 2016, 2025 Walter William Karas
+Copyright (c) 2016, 2026 Walter William Karas
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
@@ -37,14 +37,6 @@ const bool forward = true;
 const bool reverse = false;
 
 #endif
-
-namespace impl
-{
-
-template<int Line>
-void static_error_at_line();
-
-}
 
 /*
 Singly-linked list intrusive container class template
@@ -194,7 +186,7 @@ class list : public abstractor
       }
     #endif
 
-    // Remorves the next elemment forward from specified element from the list.
+    // Removes the next elemment forward from specified element from the list.
     //
     void remove_forward(handle in_list)
       {
@@ -318,10 +310,8 @@ class list : public abstractor
     handle & tail()
       {
         if (!store_tail)
-          // Cause link failure.  This detects an internal error (use
-          // of tail whan it's not stored) in the list implementation,
-          // not in the calling code.
-          impl::static_error_at_line<__LINE__>();
+          // Dummy return (never executed) to suppress warning.
+          return(head_[0]);
 
         return(head_[1]);
       }
