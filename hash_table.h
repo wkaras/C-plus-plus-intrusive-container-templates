@@ -137,7 +137,9 @@ class base_hash_table : public abstractor
         return(h);
       }
 
-    void remove(handle h) { bucket(hash_elem(h)).remove(h); }
+    void remove(handle h, index hash_value) { bucket(hash_value).remove(h); }
+
+    void remove(handle h) { remove(h, hash_elem(h)); }
 
     // Make the hash table empty.
     void purge()
